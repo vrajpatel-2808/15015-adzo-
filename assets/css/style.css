@@ -1,0 +1,53 @@
+/* ============================================================
+ * Adzo - Shared CSS (assets/css/style.css)
+ *
+ * Most page-specific styles are inline in each .php file for
+ * performance and portability. This file contains only a few
+ * global helpers and fixes that apply across pages.
+ * ============================================================ */
+
+/* Smooth focus outline for keyboard users (accessibility) */
+:focus-visible {
+    outline: 2px solid #f97316;
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+/* Remove default focus outline when using mouse */
+*:focus:not(:focus-visible) {
+    outline: none;
+}
+
+/* Make all images responsive by default */
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Prevent layout shift on loading states */
+button[disabled] {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+/* Print-friendly: hide decorative elements when printing */
+@media print {
+    .main-bg, .grain, #particles, .orb, .page-loader,
+    .scroll-top, .toast, .bottom-bar, .modal-overlay {
+        display: none !important;
+    }
+    body {
+        background: #fff !important;
+        color: #000 !important;
+    }
+}
+
+/* Reduced motion: respect user preference */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
